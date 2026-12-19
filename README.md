@@ -102,9 +102,21 @@ The server explicitly reads `server/.env` regardless of the launch directory and
 
 Run `npm test` from the root. Jest and Supertest exercise registration/login, invalid credentials, invalid input, protected routes, task create/list/filter/search, edits and deletion, plus cross-user isolation. The test suite uses `mongodb-memory-server` and does not need a separately running MongoDB service (it may download a MongoDB binary on first run).
 
-## Screenshots
+## Screenshots and demonstration
 
-Screenshots can be added here after running the app locally. No screenshots are included yet.
+No application screenshots or demonstration video are included in this repository yet. Before submission, capture the registration/login screen, dashboard, task creation/edit form, and task search/filter view. Activity evidence screenshots are also listed in each Code0 activity document under `docs/code0-evidence/activity-*/screenshots/`. Do not treat the Markdown placeholders as captured evidence.
+
+## Code0 usage and assessment activities
+
+Code0 was used for initial read-only analysis activities. Codex independently checked the reported behavior against the TaskFlow source and documented corrections where needed. The activity documents distinguish Code0's initial analysis from independent verification; they do not claim Code0 implemented application changes.
+
+1. [TaskFlow architecture analysis](docs/code0-evidence/activity-1/architecture-analysis.md)
+2. [Authentication and security audit](docs/code0-evidence/activity-2/authentication-security-audit.md)
+3. [API and validation review](docs/code0-evidence/activity-3/api-validation-review.md)
+4. [Security and reliability review](docs/code0-evidence/activity-4/security-reliability-review.md)
+5. [Deployment readiness and configuration review](docs/code0-evidence/activity-5/deployment-readiness-review.md)
+
+**Evidence limitation:** The Activity 1 document explicitly records that its verbatim Code0 prompt was not retained. Add the authentic prompt transcript/screenshot and the listed screenshots before treating the activity evidence as complete. Activity 5's supplied Code0 response was truncated; its review documents only the received content.
 
 ## Known limitations
 
