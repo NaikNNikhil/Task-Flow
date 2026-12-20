@@ -1,0 +1,18 @@
+flowchart TD
+    A[Open repository in VS Code] --> B[Ask Code0 a question]
+    B --> C[Identify candidate source and build/update index]
+    C --> D[Draft explanation with evidence candidates]
+    D --> E[Validate file, symbol, range, and snapshot]
+    E --> F{Validation result}
+    F -->|Resolved and relevant| G[Show Source-checked claim]
+    F -->|Interpretation| H[Show Inference label and basis]
+    F -->|Proposed behavior| I[Show Proposed label]
+    F -->|Missing, stale, or unsupported| J[Show warning and uncertainty]
+    G --> K[Developer opens source evidence]
+    H --> K
+    I --> K
+    J --> L[Retry, refresh, or continue unverified]
+    K --> M{Evidence supports explanation?}
+    M -->|Yes| N[Use explanation]
+    M -->|No| O[Ask follow-up or flag mismatch]
+    O --> C

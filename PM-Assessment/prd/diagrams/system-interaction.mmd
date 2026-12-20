@@ -1,0 +1,20 @@
+sequenceDiagram
+    actor Dev as Developer
+    participant UI as Code0 UI (proposed)
+    participant Gen as Explanation generation (existing internals unknown)
+    participant Index as Workspace evidence/index service (proposed)
+    participant FS as VS Code workspace files
+    Dev->>UI: Ask repository question
+    UI->>Index: Identify workspace and request evidence candidates
+    Index->>FS: Read allowed files / resolve symbols
+    FS-->>Index: File content and metadata
+    Index-->>UI: Candidate evidence + snapshot identity
+    UI->>Gen: Question + permitted context + candidate evidence
+    Gen-->>UI: Draft claims and proposed references
+    UI->>Index: Validate references and re-check changed files
+    Index->>FS: Resolve path, symbol, range, version
+    FS-->>Index: Validation result
+    Index-->>UI: Status + evidence excerpt + uncertainty
+    UI-->>Dev: Explanation with labels and source links
+    Dev->>UI: Open source evidence / report mismatch
+    UI->>FS: Navigate to cited source

@@ -1,0 +1,17 @@
+flowchart TD
+    A[Candidate reference received] --> B{File resolves in snapshot?}
+    B -->|No| C[Mark unsupported: file missing]
+    B -->|Yes| D{Symbol resolves, if cited?}
+    D -->|No| E[Mark unsupported: symbol not found]
+    D -->|Yes| F{File unchanged since evidence capture?}
+    F -->|No| G[Revalidate against current file]
+    G --> H{Updated reference resolves?}
+    H -->|Yes| I[Show refreshed evidence and note refresh]
+    H -->|No| J[Mark stale and offer retry]
+    F -->|Yes| K{Line range valid and excerpt relevant?}
+    K -->|Yes| L[Show source-checked reference]
+    K -->|No| M[Show range/evidence warning; do not invent lines]
+    C --> N[Allow retry or continue with unverified answer]
+    E --> N
+    J --> N
+    M --> N
